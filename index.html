@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Coffin of Andy and Leyley - AVG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+        /* Preserving the specific aesthetic/animations from the provided reference */
+        :root {
+            --color-background: #1a1a1a;
+            --color-text: #e0dce3;
+            --color-primary: #e5acb6;
+            --color-accent: #88a892;
+            --font-main: 'Noto Serif SC', 'Crimson Text', serif;
+        }
+
+        body {
+            background-color: var(--color-background);
+            color: var(--color-text);
+            font-family: var(--font-main);
+            overflow: hidden;
+        }
+
+        /* Custom Animations not easily doable in pure Tailwind utilities */
+        @keyframes shake { 0%,100%{transform:translate(0,0)}10%,30%,50%,70%,90%{transform:translate(-8px,0)}20%,40%,60%,80%{transform:translate(8px,0)} }
+        .animate-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        
+        @keyframes fall { 0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)} }
+        .rain:before, .rain:after { content:''; position:absolute; inset:0; animation:fall 1s linear infinite; pointer-events:none; z-index: 10; }
+        .rain:before { background:linear-gradient(transparent,rgba(255,255,255,0.3)); width:1px; }
+        .rain:after { background:linear-gradient(transparent,rgba(255,255,255,0.2)); width:2px; animation-duration:1.5s; animation-delay:-0.5s; }
+
+        @keyframes flash { 0%,100%{opacity:0}50%{opacity:1} }
+        .flash { position:absolute; inset:0; background:white; animation: flash 0.3s ease-out; pointer-events:none; z-index: 20; }
+
+        @keyframes heartbeat { 0%,40%,100%{transform:scale(1)}20%{transform:scale(1.03)} }
+        .dokidoki { box-shadow: inset 0 0 80px rgba(229,172,182,0.5); animation: heartbeat 1.5s ease-in-out infinite; }
+
+        @keyframes text-tremble { 0%,100%{transform:translateX(0)}25%{transform:translateX(-1px)}50%{transform:translateX(1px)}75%{transform:translateX(-1px)} }
+        .text-tremble { display:inline-block; animation: text-tremble 0.3s linear infinite; }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background-color: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(229, 172, 182, 0.2);
+            box-shadow: 0 0 20px rgba(229, 172, 182, 0.1);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
